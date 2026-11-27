@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WORK PLAN 360 | Planning & Fleet (Real-time)</title>
+<style>
+:root{--navy:#142b45;--blue:#2463eb;--blue2:#eaf1ff;--ink:#172334;--muted:#64748b;--line:#e4eaf1;--bg:#f3f6fa;--white:#fff;--green:#16845b;--amber:#b7791f;--red:#c24141;--purple:#7656c8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Noto Sans Thai",Arial,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.soft{background:#edf2f8;color:#29415e}.danger{background:#fff0f0;color:#a42e2e}.small{padding:7px 10px;font-size:12px}
+.top{background:var(--navy);color:white;padding:17px max(16px,calc((100% - 1380px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-weight:900;font-size:21px;letter-spacing:.5px}.tag{font-size:12px;color:#c7d6e8;margin-top:3px}
+.topright{display:flex;align-items:center;gap:10px;font-size:12px;color:#c7d6e8;flex-wrap:wrap;justify-content:flex-end}
+.syncbadge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-weight:700;font-size:11px;background:rgba(255,255,255,.12);color:#e2e8f0}
+.syncbadge.live{background:rgba(22,132,91,.22);color:#86efac}
+.syncbadge.local{background:rgba(183,121,31,.25);color:#fcd34d}
+.syncbadge.err{background:rgba(194,65,65,.28);color:#fca5a5}
+.dotlive{width:8px;height:8px;border-radius:50%;background:currentColor}
+.wrap{max-width:1380px;margin:22px auto;padding:0 18px}.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:17px}.heading h1{font-size:25px;margin:0 0 4px}.muted{color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}.stat,.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #17233408}.stat{padding:14px 16px}.stat .num{font-size:25px;font-weight:900;color:var(--navy)}.stat .lbl{font-size:12px;color:var(--muted);margin-top:2px}.tabs{display:flex;gap:7px;margin-bottom:13px;flex-wrap:wrap}.tab{background:#e9eef5;color:#45566c}.tab.active{background:var(--navy);color:white}.panel{padding:16px}.calendarbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.month{font-size:20px;font-weight:900}.nav{display:flex;gap:6px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.weekday{text-align:center;font-size:12px;font-weight:800;color:#607086;padding:8px 0}.weekday.sun{color:var(--red)}.weekday.sat{color:#3970c8}.cell{min-height:124px;background:white;border:1px solid var(--line);border-radius:11px;padding:8px;min-width:0;cursor:pointer;transition:.15s}.cell:hover{border-color:#9bb8ed}.cell.other{background:#f8fafc;color:#a8b2c0}.cell.selected{border:2px solid var(--blue);background:#f5f8ff;padding:7px}.cell.weekend{background:#fafbfc}.cell.holiday{background:#fff8f7}.datehead{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:900}.datebadge{font-size:9px;border-radius:20px;padding:3px 6px;background:#fff0ef;color:var(--red);max-width:75%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.datebadge.weekend{background:#eef3f9;color:#6b7c91}.job{font-size:10px;line-height:1.35;padding:6px 7px;border-radius:7px;margin-top:6px;background:#eaf3ff;border-left:3px solid var(--blue);overflow-wrap:anywhere}.job.night{background:#fff5e8;border-left-color:var(--amber)}.job .jtitle{font-weight:800}.job .jmeta{color:#52657c;margin-top:3px}.more{font-size:10px;color:var(--blue);font-weight:800;margin-top:5px}.below{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;margin-top:14px}.detail h2,.sectiontitle{font-size:17px;margin:0 0 5px}.detaildate{font-size:12px;color:var(--muted);margin-bottom:12px}.jobcard{border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:9px}.jobcard h3{font-size:14px;margin:0 0 9px}.meta{font-size:12px;line-height:1.7;color:#42536a}.meta b{color:#718096;font-size:10px;display:block}.jobactions{display:flex;gap:6px;margin-top:10px}.empty{text-align:center;padding:24px 10px;color:var(--muted);font-size:12px}.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.notice{padding:12px 14px;border-radius:11px;background:#fff8e8;color:#80521b;border:1px solid #f5dfb6;font-size:11px;line-height:1.6;margin-top:14px}.toolbarline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:5px}input,select,textarea{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;background:white;color:var(--ink)}textarea{min-height:70px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checks{display:flex;flex-wrap:wrap;gap:8px}.checks label{display:flex;align-items:center;gap:5px;border:1px solid var(--line);padding:7px 9px;border-radius:8px;font-size:12px;font-weight:500}.checks input{width:auto}.modal{position:fixed;inset:0;background:#0d1b2bb5;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}.modal.show{display:flex}.dialog{background:white;border-radius:16px;width:min(620px,100%);max-height:92vh;overflow:auto;padding:19px}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.dialoghead h2{font-size:18px;margin:0}.listrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.pill{font-size:10px;border-radius:20px;padding:4px 8px;background:#eef3f9;color:#53657c}.holidaylist{max-width:760px}.hidden{display:none!important}.foot{font-size:11px;color:var(--muted);margin:15px 2px}
+@media(max-width:900px){.below{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.cell{min-height:106px}}
+@media(max-width:600px){.top{padding:13px 14px}.logo{font-size:18px}.wrap{margin:14px auto;padding:0 9px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:21px}.actions{width:100%}.actions button{flex:1}.stats{gap:7px}.stat{padding:10px}.stat .num{font-size:20px}.calendarbar{align-items:flex-start}.month{font-size:17px}.calendar{gap:3px}.weekday{font-size:10px;padding:5px 0}.cell{min-height:78px;padding:4px;border-radius:7px}.cell.selected{padding:3px}.datehead{font-size:11px}.datebadge{font-size:8px;padding:2px 4px;max-width:62%}.job{font-size:8px;padding:3px 4px;margin-top:4px}.job .jmeta{display:none}.more{font-size:8px}.panel{padding:10px}.grid2{grid-template-columns:1fr}.tabs{overflow:auto;flex-wrap:nowrap}.tab{white-space:nowrap}}
+@media print{.top,.actions,.tabs,.nav,.jobactions,.notice,.foot{display:none!important}.wrap{margin:0;max-width:none;padding:0}.below{display:block}.panel,.stat{box-shadow:none}.cell{min-height:100px;break-inside:avoid}}
+</style></head>
+<body>
+<header class="top">
+  <div>
+    <div class="logo">WORK PLAN 360 กลุ่มงานฐานเสาไฟฟ้า แผนกติดตั้งเสาไฟฟ้า</div>
+    <div class="tag">ระบบวางแผนงาน · จัดสรรรถ · ปฏิทินวันหยุด</div>
+  </div>
+  <div class="topright">
+    <span id="syncBadge" class="syncbadge local"><span class="dotlive"></span><span id="syncText">โหมดเครื่องนี้ (Local)</span></span>
+    <button class="soft small" onclick="openSyncModal()">ตั้งค่าเรียลไทม์</button>
+    <span>REAL-TIME WORKSPACE</span>
+  </div>
+</header>
+<main class="wrap">
+<div class="heading"><div><h1>ปฏิทินแผนงานประจำเดือน</h1><div class="muted">จัดการงาน รถ และวันหยุดได้ในหน้าเดียว · อัปเดตข้ามอุปกรณ์แบบเรียลไทม์</div></div><div class="actions"><button class="soft" onclick="window.print()">พิมพ์ปฏิทิน</button><button class="soft" onclick="exportData()">ส่งออกข้อมูล</button><button class="primary" onclick="openJob()">＋ เพิ่มงาน</button></div></div>
+<section class="stats"><div class="stat"><div class="num" id="jobCount">0</div><div class="lbl">รายการงานในเดือน</div></div><div class="stat"><div class="num" id="workDays">0</div><div class="lbl">วันที่มีงาน</div></div><div class="stat"><div class="num" id="vehicleCount">0</div><div class="lbl">รายการใช้รถ / เครื่องจักร</div></div><div class="stat"><div class="num" id="holidayCount">0</div><div class="lbl">วันหยุดในเดือน</div></div></section>
+<div class="tabs"><button class="tab active" id="tabCalendar" onclick="showView('calendar')">ปฏิทินงาน</button><button class="tab" id="tabHoliday" onclick="showView('holiday')">จัดการวันหยุด</button><button class="tab" id="tabVehicle" onclick="showView('vehicle')">จัดการรถ</button></div>
+<section id="calendarView">
+<div class="panel"><div class="calendarbar"><div><div class="month" id="monthLabel"></div><div class="muted">เลือกวันที่เพื่อดูรายละเอียดงานและรถที่ใช้</div></div><div class="nav"><button class="soft small" onclick="moveMonth(-1)">‹</button><button class="soft small" onclick="goToday()">วันนี้</button><button class="soft small" onclick="moveMonth(1)">›</button></div></div><div class="calendar" id="calendar"></div>
+<div class="legend"><span><i class="dot" style="background:#2463eb"></i>งานกลางวัน</span><span><i class="dot" style="background:#b7791f"></i>งานกลางคืน</span><span><i class="dot" style="background:#c24141"></i>วันหยุด / นักขัตฤกษ์</span><span><i class="dot" style="background:#9aa8b8"></i>เสาร์–อาทิตย์</span></div></div>
+<div class="below"><div class="panel detail" id="detail"></div><div class="panel"><h2 class="sectiontitle">ภาพรวมการใช้งาน</h2><div class="muted">ข้อมูลสรุปของเดือนที่เลือก</div><div id="monthSummary" style="margin-top:12px"></div><button class="primary" style="width:100%;margin-top:12px" onclick="openJob()">＋ เพิ่มงานใหม่</button></div></div>
+</section>
+<section id="holidayView" class="hidden"><div class="panel holidaylist"><div class="toolbarline"><div><h2 class="sectiontitle">จัดการวันหยุด</h2><div class="muted">เสาร์–อาทิตย์คำนวณให้อัตโนมัติทุกเดือนทุกปี ส่วนวันหยุดราชการและวันหยุดพิเศษสามารถเพิ่มหรือแก้ไขได้</div></div><button class="primary" onclick="openHoliday()">＋ เพิ่มวันหยุด</button></div><div class="notice" style="margin:0 0 12px">วันหยุดนักขัตฤกษ์/วันหยุดชดเชยควรตรวจสอบประกาศทางการของแต่ละปี แล้วบันทึกในระบบนี้</div><div id="holidayList"></div></div></section>
+<section id="vehicleView" class="hidden"><div class="panel holidaylist"><div class="toolbarline"><div><h2 class="sectiontitle">ทะเบียนรถและเครื่องจักร</h2><div class="muted">เพิ่มรถคันใหม่ได้ตามต้องการ รถที่ปิดใช้งานจะไม่แสดงในฟอร์มเพิ่มงานเดิม</div></div><button class="primary" onclick="openVehicle()">＋ เพิ่มรถ</button></div><div id="vehicleList"></div></div></section>
+<div class="notice" id="syncNotice">ปัจจุบันกำลังทำงานบนข้อมูลในเบราว์เซอร์เครื่องนี้ กดปุ่ม <b>ตั้งค่าเรียลไทม์</b> ด้านบนขวาแล้วเชื่อมต่อ Firebase Realtime Database เพื่อให้ทุกคนที่มีลิงก์เห็นและแก้ไขข้อมูลพร้อมกันได้ทันที</div>
+<div class="foot">ข้อมูลตัวอย่างงานเริ่มต้นอ้างอิงจากปฏิทินงานเดือนธันวาคม 2569 · วันเสาร์–อาทิตย์คำนวณอัตโนมัติ · รองรับซิงก์เรียลไทม์ผ่าน Firebase Realtime Database</div>
+</main>
+
+<!-- Job Modal -->
+<div class="modal" id="jobModal"><div class="dialog"><div class="dialoghead"><h2 id="jobTitle">เพิ่มงาน</h2><button class="soft small" onclick="closeModal('jobModal')">✕</button></div><form id="jobForm"><input type="hidden" id="jobId"><div class="grid2"><div class="field"><label>วันที่ปฏิบัติงาน *</label><input id="jobDate" type="date" required></div><div class="field"><label>ช่วงเวลาทำงาน</label><select id="jobShift"><option>กลางวัน</option><option>กลางคืน</option></select></div></div><div class="field"><label>รายละเอียดงาน *</label><textarea id="jobTask" required placeholder="ระบุรายละเอียดงาน"></textarea></div><div class="field"><label>สถานที่ *</label><input id="jobPlace" required placeholder="ระบุสถานที่ปฏิบัติงาน"></div><div class="field"><label>รถ / เครื่องจักรที่ใช้</label><div class="checks" id="vehicleChecks"></div></div><div class="grid2"><div class="field"><label>รหัสงาน / โครงการ</label><input id="jobCode" placeholder="ถ้ามี"></div><div class="field"><label>หมายเหตุ</label><input id="jobNote" placeholder="รายละเอียดเพิ่มเติม"></div></div><div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="soft" onclick="closeModal('jobModal')">ยกเลิก</button><button class="primary">บันทึกงาน</button></div></form></div></div>
+
+<!-- Holiday Modal -->
+<div class="modal" id="holidayModal"><div class="dialog"><div class="dialoghead"><h2 id="holidayTitle">เพิ่มวันหยุด</h2><button class="soft small" onclick="closeModal('holidayModal')">✕</button></div><form id="holidayForm"><input type="hidden" id="holidayId"><div class="field"><label>วันที่ *</label><input id="holidayDate" type="date" required></div><div class="field"><label>ชื่อวันหยุด *</label><input id="holidayName" required placeholder="เช่น วันหยุดชดเชย / หยุดกรณีพิเศษ"></div><div class="field"><label>ประเภท</label><select id="holidayType"><option>วันหยุดนักขัตฤกษ์</option><option>วันหยุดชดเชย</option><option>วันหยุดพิเศษ</option><option>วันหยุดบริษัท</option></select></div><div class="field"><label>หมายเหตุ</label><input id="holidayNote" placeholder="สาเหตุหรือแหล่งอ้างอิง"></div><div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="soft" onclick="closeModal('holidayModal')">ยกเลิก</button><button class="primary">บันทึกวันหยุด</button></div></form></div></div>
+
+<!-- Vehicle Modal -->
+<div class="modal" id="vehicleModal"><div class="dialog"><div class="dialoghead"><h2 id="vehicleTitle">เพิ่มรถ / เครื่องจักร</h2><button class="soft small" onclick="closeModal('vehicleModal')">✕</button></div><form id="vehicleForm"><input type="hidden" id="vehicleId"><div class="field"><label>ชื่อรถ / รหัสรถ *</label><input id="vehicleName" required placeholder="เช่น รถดั้ม 743 / รถเครน 02"></div><div class="field"><label>ประเภทรถ</label><select id="vehicleType"><option>รถดั้ม</option><option>รถเครน</option><option>รถขุด / Digger</option><option>JCB</option><option>รถกระบะ</option><option>รถบรรทุก</option><option>อื่น ๆ</option></select></div><div class="field"><label>สถานะ</label><select id="vehicleActive"><option value="true">พร้อมใช้งาน</option><option value="false">ปิดใช้งาน</option></select></div><div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="soft" onclick="closeModal('vehicleModal')">ยกเลิก</button><button class="primary">บันทึกรถ</button></div></form></div></div>
+
+<!-- Realtime Sync Config Modal -->
+<div class="modal" id="syncModal"><div class="dialog"><div class="dialoghead"><h2>ตั้งค่าซิงก์เรียลไทม์ (Firebase)</h2><button class="soft small" onclick="closeModal('syncModal')">✕</button></div><form id="syncForm">
+  <div class="field"><label>รหัสห้อง / โครงการ (Room ID)</label><input id="syncRoom" required placeholder="เช่น workplan360-pole-base"><div class="muted" style="margin-top:4px">ทุกคนที่ใช้ Room ID เดียวกันจะเห็นและแก้ไขข้อมูลชุดเดียวกัน</div></div>
+  <div class="field"><label>Database URL (Realtime Database)</label><input id="syncDbUrl" placeholder="https://YOUR-PROJECT-default-rtdb.asia-southeast1.firebasedatabase.app"></div>
+  <div class="field"><label>API Key</label><input id="syncApiKey" placeholder="AIzaSy..."></div>
+  <div class="field"><label>Project ID</label><input id="syncProjectId" placeholder="your-project-id"></div>
+  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+    <button type="button" class="danger" onclick="disableRealtime()">กลับไปใช้โหมดเครื่องนี้</button>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="soft" onclick="closeModal('syncModal')">ยกเลิก</button>
+      <button class="primary">บันทึกและเชื่อมต่อ</button>
+    </div>
+  </div>
+</form></div></div>
+
+<script type="module">
+import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, set, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const DEFAULT_SYNC_CONFIG = {
+  room: "workplan360-main",
+  apiKey: "",
+  databaseURL: "",
+  projectId: ""
+};
+
+const KEY = "workplan360_redesign_v2";
+const SYNC_KEY = "workplan360_sync_cfg_v1";
+
+const seedJobs = [
+  ['2026-12-01','Monopole 21 ม. จำนวน 1 ฐาน','ถนนติวานนท์',['ดั้ม 742','Digger'],'I/65.10.02.005.68.04.204','กลางคืน','ขุดหลุม สกัดเสาเข็ม ปรับระดับ เทลีน พร้อมติดตั้งเหล็กเสริม'],
+  ['2026-12-02','Monopole 21 ม. จำนวน 1 ฐาน','ถนนติวานนท์',['ดั้ม 742','Digger'],'I/65.10.02.005.68.04.204','กลางคืน','ขุดหลุม สกัดเสาเข็ม ปรับระดับ เทลีน พร้อมติดตั้งเหล็กเสริม'],
+  ['2026-12-03','Monopole 21 ม. จำนวน 2 ฐาน','ถนนติวานนท์',['ดั้ม 742','JCB'],'I/65.10.02.005.68.04.204','กลางคืน','ขุดหลุม สกัดเสาเข็ม ปรับระดับ เทลีน'],
+  ['2026-12-05','ขุดสำรวจท่อสาธารณูปโภค','คลองลำรี-สุเหร่าเขียว',['ดั้ม 742','Digger'],'I/65.10.02.005.68.04.204','กลางวัน','เตรียมงานปักเสา 10 จุด'],
+  ['2026-12-06','ดับไฟ ปักเสา 12 ม.','คลองลำรี-สุเหร่าเขียว',['ดั้ม 742','Digger'],'I/65.10.02.005.68.04.204','กลางวัน','5 T-M พร้อม Stub 6 ม. จำนวน 10 ต้น'],
+  ['2026-12-07','Monopole 21 ม.','ถนนติวานนท์',['ดั้ม 742','Digger'],'I/65.10.02.005.68.04.204','กลางวัน','ติดตั้งเหล็ก 1 ฐาน เข้าแบบพร้อมเทคอนกรีต 2 ฐาน'],
+  ['2026-12-08','ปักเสา 12 ม. 5 T-M (GW)','ถนนราษฎร์บูรณะ',['ดั้ม 742','Digger'],'I/65.10.02.005.68.04.204','กลางคืน','จำนวน 2 ต้น และย้ายเสา 1 ต้น'],
+  ['2026-12-10','Monopole 21 ม.','ถนนติวานนท์',['ดั้ม 742','Digger'],'I/68.14.03.001.68.AA.302','กลางวัน','ติดตั้งเหล็ก 1 ฐาน เข้าแบบพร้อมเทคอนกรีต 2 ฐาน'],
+  ['2026-12-12','ขุดสำรวจท่อสาธารณูปโภค','คลองลำรี-สุเหร่าเขียว',['ดั้ม 742','Digger','Crane','JCB'],'I/68.14.03.001.68.69.302','กลางวัน','เตรียมงานปักเสา 10 จุด'],
+  ['2026-12-13','ปักเสา 12 ม. 5 T-M','คลองลำรี-สุเหร่าเขียว',['ดั้ม 742','Digger','Crane','JCB'],'I/68.14.03.001.68.69.302','กลางวัน','พร้อม Stub 6 ม. จำนวน 10 ต้น'],
+  ['2026-12-14','ปักเสา 12 ม. 5 T-M','คลองมะสง-บ้านหนองเพรางาย',['ดั้ม 742','Digger'],'I/68.14.03.001.68.69.302','กลางคืน','พร้อม Stub 6 ม. จำนวน 3 ต้น'],
+  ['2026-12-16','ปักเสา 12 ม. 5 T-M (GW)','ถนนบางนา-ตราด ในโครงการอารยะ',['ดั้ม 742','Digger','Crane','JCB'],'I/69.18.03.001.69.53.302','กลางวัน','จำนวน 10 ต้น'],
+  ['2026-12-17','ปักเสา 12 ม. 5 T-M (GW)','เทศบาลสำโรงใต้ 6',['ดั้ม 740','Digger'],'I/66.14.03.001.66.BM.302','กลางคืน','จำนวน 3 ต้น'],
+  ['2026-12-19','ขุดสำรวจท่อสาธารณูปโภค','คลองมะสง-บ้านหนองเพรางาย',['ดั้ม 742','Digger','Crane','JCB'],'I/68.14.03.001.68.69.302','กลางวัน','เตรียมงานปักเสา 10 จุด'],
+  ['2026-12-20','ปักเสา 12 ม. 5 T-M','คลองมะสง-บ้านหนองเพรางาย',['ดั้ม 742','Digger','Crane','JCB'],'I/68.14.03.001.68.69.302','กลางวัน','พร้อม Stub 6 ม. จำนวน 10 ต้น'],
+  ['2026-12-21','ขุดสำรวจเตรียมงานปักเสา','ถนนบางนา-ตราด',['ดั้ม 742','Digger'],'I/69.18.03.001.69.53.302','กลางคืน','กลางวัน 3 จุด กลางคืน 3 จุด (ปิดโครงการ)'],
+  ['2026-12-22','ปักเสา 12 ม. 5 T-M (GW)','ถนนบางนา-ตราด',['ดั้ม 742','Digger'],'I/69.18.03.001.69.53.302','กลางคืน','จำนวน 3 ต้น'],
+  ['2026-12-23','ปักเสา 12 ม. 5 T-M (GW)','ถนนบางนา-ตราด-โครงการอารยะ',['ดั้ม 742','Digger'],'I/69.18.03.001.69.53.302','กลางคืน','จำนวน 3 ต้น'],
+  ['2026-12-24','ปักเสา 12 ม. 5 T-M (GW)','ถนนบางนา-ตราด',['ดั้ม 742','Digger'],'I/69.18.03.001.69.53.302','กลางคืน','จำนวน 3 ต้น'],
+  ['2026-12-26','ขุดสำรวจเตรียมงานปักเสา','คลองลำรี-สุเหร่าเขียว',['ดั้ม 742','Digger','Crane','JCB'],'I/68.14.03.001.68.AB.302','กลางวัน','จำนวน 15 จุด (3 กลุ่มงาน)'],
+  ['2026-12-27','ปักเสา 12 ม. 5 T-M','คลองลำรี-สุเหร่าเขียว',['ดั้ม 742','Digger','Crane','JCB'],'I/68.14.03.001.68.AB.302','กลางวัน','พร้อม Stub 6 ม. จำนวน 15 ต้น (3 กลุ่มงาน)']
+].map((a,i)=>({id:'seed'+i,date:a[0],task:a[1],place:a[2],vehicles:a[3],code:a[4],shift:a[5],note:a[6]}));
+
+const seedVehicles = ['ดั้ม 742','ดั้ม 740','Digger','JCB','Crane'].map((name,i)=>({id:'v'+i,name,type:['รถดั้ม','รถดั้ม','รถขุด / Digger','JCB','รถเครน'][i],active:true}));
+const seedHolidays = [
+  { id:'h1',date:'2026-12-05',name:'วันพ่อแห่งชาติ',type:'วันหยุดนักขัตฤกษ์',note:''},
+  { id:'h2',date:'2026-12-07',name:'วันหยุดชดเชยวันพ่อแห่งชาติ',type:'วันหยุดชดเชย',note:'ตัวอย่างข้อมูล'},
+  { id:'h3',date:'2026-12-10',name:'วันรัฐธรรมนูญ',type:'วันหยุดนักขัตฤกษ์',note:''},
+  { id:'h4',date:'2026-12-16',name:'วันหยุดพิเศษ',type:'วันหยุดพิเศษ',note:'ตัวอย่างจากปฏิทินงาน'},
+  { id:'h5',date:'2026-12-31',name:'วันสิ้นปี',type:'วันหยุดนักขัตฤกษ์',note:''}
+];
+
+const stored = JSON.parse(localStorage.getItem(KEY) || 'null');
+let jobs = stored?.jobs || seedJobs;
+let vehicles = stored?.vehicles || seedVehicles;
+let holidays = stored?.holidays || seedHolidays;
+let cursor = new Date(2026, 11, 1);
+let selected = '2026-12-01';
+
+let fbApp = null;
+let fbDb = null;
+let unsub = null;
+let isApplyingRemote = false;
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const iso = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const thaiMonth = (y, m) => new Intl.DateTimeFormat('th-TH', { month: 'long', year: 'numeric' }).format(new Date(y, m, 1));
+const isWeekend = date => { const d = new Date(date + 'T12:00:00').getDay(); return d === 0 || d === 6; };
+const holidayFor = date => holidays.find(h => h.date === date);
+
+function getSyncConfig() {
+  const saved = JSON.parse(localStorage.getItem(SYNC_KEY) || 'null');
+  return { ...DEFAULT_SYNC_CONFIG, ...(saved || {}) };
+}
+
+function setSyncStatus(mode, text) {
+  const badge = $('syncBadge');
+  badge.className = `syncbadge ${mode}`;
+  $('syncText').textContent = text;
+}
+
+function saveLocalOnly() {
+  localStorage.setItem(KEY, JSON.stringify({ jobs, vehicles, holidays }));
+}
+
+async function persist() {
+  saveLocalOnly();
+  renderAll();
+  if (fbDb && !isApplyingRemote) {
+    const cfg = getSyncConfig();
+    const room = (cfg.room || 'workplan360-main').trim();
+    try {
+      await set(ref(fbDb, `rooms/${room}`), {
+        jobs,
+        vehicles,
+        holidays,
+        updatedAt: Date.now()
+      });
+      setSyncStatus('live', `ซิงก์เรียลไทม์ (${room})`);
+    } catch (err) {
+      console.error(err);
+      setSyncStatus('err', 'ซิงก์ขัดข้อง (เก็บสำรองไว้แล้ว)');
+    }
+  }
+}
+
+async function connectRealtime() {
+  if (typeof unsub === 'function') { unsub(); unsub = null; }
+  if (fbApp) { try { await deleteApp(fbApp); } catch (_) {} fbApp = null; fbDb = null; }
+
+  const cfg = getSyncConfig();
+  const room = (cfg.room || '').trim();
+  const hasConfig = Boolean(cfg.databaseURL && cfg.apiKey && room);
+
+  if (!hasConfig) {
+    setSyncStatus('local', 'โหมดเครื่องนี้ (Local)');
+    $('syncNotice').innerHTML = 'ปัจจุบันกำลังทำงานบนข้อมูลในเบราว์เซอร์เครื่องนี้ กดปุ่ม <b>ตั้งค่าเรียลไทม์</b> ด้านบนขวาแล้วเชื่อมต่อ Firebase Realtime Database เพื่อให้ทุกคนที่มีลิงก์เห็นและแก้ไขข้อมูลพร้อมกันได้ทันที';
+    return;
+  }
+
+  try {
+    setSyncStatus('local', `กำลังเชื่อม (${room})...`);
+    fbApp = initializeApp({
+      apiKey: cfg.apiKey.trim(),
+      databaseURL: cfg.databaseURL.trim(),
+      projectId: (cfg.projectId || '').trim() || undefined
+    }, 'workplan360_live_' + Date.now());
+    fbDb = getDatabase(fbApp);
+    const roomRef = ref(fbDb, `rooms/${room}`);
+
+    const snap = await get(roomRef);
+    if (!snap.exists()) {
+      await set(roomRef, {
+        jobs,
+        vehicles,
+        holidays,
+        updatedAt: Date.now()
+      });
+    }
+
+    unsub = onValue(roomRef, snapshot => {
+      if (!snapshot.exists()) return;
+      const data = snapshot.val();
+      isApplyingRemote = true;
+      jobs = Array.isArray(data.jobs) ? data.jobs : (data.jobs ? Object.values(data.jobs) : []);
+      vehicles = Array.isArray(data.vehicles) ? data.vehicles : (data.vehicles ? Object.values(data.vehicles) : []);
+      holidays = Array.isArray(data.holidays) ? data.holidays : (data.holidays ? Object.values(data.holidays) : []);
+      saveLocalOnly();
+      renderAll();
+      isApplyingRemote = false;
+      setSyncStatus('live', `ซิงก์เรียลไทม์ (${room})`);
+      $('syncNotice').innerHTML = `เชื่อมต่อฐานข้อมูลเรียลไทม์ห้อง <b>${esc(room)}</b> แล้ว — เมื่อมีการเพิ่ม แก้ไข หรือลบข้อมูลบนมือถือหรือคอมพิวเตอร์ หน้าจอที่เปิดอยู่จะอัปเดตทันที`;
+    }, err => {
+      console.error(err);
+      setSyncStatus('err', 'เชื่อมต่อฐานข้อมูลไม่ได้');
+    });
+  } catch (err) {
+    console.error(err);
+    setSyncStatus('err', 'ตั้งค่า Firebase ไม่ถูกต้อง');
+  }
+}
+
+function renderCalendar() {
+  $('monthLabel').textContent = thaiMonth(cursor.getFullYear(), cursor.getMonth());
+  const y = cursor.getFullYear(), m = cursor.getMonth(), first = new Date(y, m, 1).getDay(), count = new Date(y, m + 1, 0).getDate(), total = Math.ceil((first + count) / 7) * 7;
+  let out = ['อา','จ','อ','พ','พฤ','ศ','ส'].map((w, i) => `<div class="weekday ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${w}</div>`).join('');
+  for (let i = 0; i < total; i++) {
+    let n = i - first + 1, valid = n >= 1 && n <= count, dt = valid ? iso(y, m, n) : '', d = valid ? n : (n < 1 ? new Date(y, m, n).getDate() : n - count);
+    let h = dt ? holidayFor(dt) : null, w = dt && isWeekend(dt), list = jobs.filter(j => j.date === dt);
+    out += `<div class="cell ${!valid ? 'other' : ''} ${w ? 'weekend' : ''} ${h ? 'holiday' : ''} ${dt === selected ? 'selected' : ''}" ${valid ? `onclick="selectDate('${dt}')"` : ''}><div class="datehead"><span>${d}</span>${h ? `<span class="datebadge" title="${esc(h.name)}">${esc(h.name)}</span>` : w ? '<span class="datebadge weekend">วันหยุด</span>' : ''}</div>${list.slice(0, 2).map(j => `<div class="job ${j.shift === 'กลางคืน' ? 'night' : ''}"><div class="jtitle">${esc(j.task)}</div><div class="jmeta">📍 ${esc(j.place)}<br>🚚 ${esc((j.vehicles || []).join(', ') || 'ไม่ระบุรถ')}</div></div>`).join('')}${list.length > 2 ? `<div class="more">+ อีก ${list.length - 2} งาน</div>` : ''}</div>`;
+  }
+  $('calendar').innerHTML = out;
+  const prefix = `${y}-${pad(m + 1)}`, monthJobs = jobs.filter(j => j.date.startsWith(prefix)), dates = new Set(monthJobs.map(j => j.date)), monthHolidays = holidays.filter(h => h.date.startsWith(prefix));
+  $('jobCount').textContent = monthJobs.length;
+  $('workDays').textContent = dates.size;
+  $('vehicleCount').textContent = monthJobs.reduce((s, j) => s + (j.vehicles || []).length, 0);
+  $('holidayCount').textContent = monthHolidays.length + Array.from({ length: count }, (_, i) => iso(y, m, i + 1)).filter(isWeekend).length;
+  renderDetail();
+  $('monthSummary').innerHTML = `<div class="listrow"><span>งานทั้งหมด</span><b>${monthJobs.length} รายการ</b></div><div class="listrow"><span>วันที่มีงาน</span><b>${dates.size} วัน</b></div><div class="listrow"><span>วันหยุดเสาร์–อาทิตย์</span><b>${Array.from({ length: count }, (_, i) => iso(y, m, i + 1)).filter(isWeekend).length} วัน</b></div><div class="listrow"><span>วันหยุดที่กำหนดเอง</span><b>${monthHolidays.length} วัน</b></div>`;
+}
+
+function renderDetail() {
+  let list = jobs.filter(j => j.date === selected), [y, m, d] = selected.split('-'), h = holidayFor(selected);
+  $('detail').innerHTML = `<h2>รายละเอียดประจำวัน</h2><div class="detaildate">${Number(d)} ${thaiMonth(+y, +m - 1)} ${h ? ` · <span style="color:#b33">${esc(h.name)}</span>` : isWeekend(selected) ? ' · วันหยุดประจำสัปดาห์' : ''}</div>` +
+    (list.length ? list.map(j => `<div class="jobcard"><h3>${esc(j.task)}</h3><div class="meta"><b>สถานที่</b>${esc(j.place)}<b>รถ / เครื่องจักร</b>${esc((j.vehicles || []).join(', ') || 'ไม่ระบุ')}<b>ช่วงเวลา</b>${esc(j.shift)}<b>รหัสงาน</b>${esc(j.code || '-')}<b>หมายเหตุ</b>${esc(j.note || '-')}</div><div class="jobactions"><button class="soft small" onclick="editJob('${j.id}')">แก้ไข</button><button class="danger small" onclick="deleteJob('${j.id}')">ลบ</button></div></div>`).join('') : `<div class="empty">ยังไม่มีรายการงานในวันนี้</div>`) +
+    `<button class="primary" style="width:100%;margin-top:12px" onclick="openJob('${selected}')">＋ เพิ่มงานวันนี้</button>`;
+}
+
+function renderHolidayList() {
+  let sorted = [...holidays].sort((a, b) => a.date.localeCompare(b.date));
+  $('holidayList').innerHTML = sorted.length ? sorted.map(h => `<div class="listrow"><div><b>${esc(h.name)}</b><div class="muted">${h.date} · ${esc(h.type)} ${h.note ? '· ' + esc(h.note) : ''}</div></div><div style="display:flex;gap:5px"><button class="soft small" onclick="editHoliday('${h.id}')">แก้ไข</button><button class="danger small" onclick="deleteHoliday('${h.id}')">ลบ</button></div></div>`).join('') : '<div class="empty">ยังไม่มีวันหยุดที่กำหนดเอง</div>';
+}
+
+function renderVehicleList() {
+  $('vehicleList').innerHTML = vehicles.map(v => `<div class="listrow"><div><b>${esc(v.name)}</b><div class="muted">${esc(v.type)} · ${v.active ? 'พร้อมใช้งาน' : 'ปิดใช้งาน'}</div></div><div style="display:flex;gap:5px"><button class="soft small" onclick="editVehicle('${v.id}')">แก้ไข</button><button class="danger small" onclick="deleteVehicle('${v.id}')">ลบ</button></div></div>`).join('');
+}
+
+function renderAll() { renderCalendar(); renderHolidayList(); renderVehicleList(); }
+
+window.selectDate = dt => { selected = dt; renderCalendar(); };
+window.moveMonth = n => { cursor = new Date(cursor.getFullYear(), cursor.getMonth() + n, 1); selected = iso(cursor.getFullYear(), cursor.getMonth(), 1); renderCalendar(); };
+window.goToday = () => { let d = new Date(); cursor = new Date(d.getFullYear(), d.getMonth(), 1); selected = iso(d.getFullYear(), d.getMonth(), d.getDate()); renderCalendar(); };
+window.showView = v => { ['calendar', 'holiday', 'vehicle'].forEach(x => { $(x + 'View').classList.toggle('hidden', x !== v); $('tab' + x[0].toUpperCase() + x.slice(1)).classList.toggle('active', x === v); }); };
+window.openModal = id => $(id).classList.add('show');
+window.closeModal = id => $(id).classList.remove('show');
+
+function fillVehicleChecks(sel = []) {
+  $('vehicleChecks').innerHTML = vehicles.filter(v => v.active).map(v => `<label><input type="checkbox" value="${esc(v.name)}" ${sel.includes(v.name) ? 'checked' : ''}> ${esc(v.name)}</label>`).join('') || '<span class="muted">ยังไม่มีรถที่พร้อมใช้งาน กรุณาเพิ่มรถในเมนูจัดการรถ</span>';
+}
+
+window.openJob = (dt = selected) => { $('jobForm').reset(); $('jobId').value = ''; $('jobTitle').textContent = 'เพิ่มงานใหม่'; $('jobDate').value = dt; fillVehicleChecks(); openModal('jobModal'); };
+window.editJob = id => { let j = jobs.find(x => x.id === id); if (!j) return; openJob(j.date); $('jobTitle').textContent = 'แก้ไขรายการงาน'; $('jobId').value = id; $('jobDate').value = j.date; $('jobTask').value = j.task; $('jobPlace').value = j.place; $('jobCode').value = j.code || ''; $('jobNote').value = j.note || ''; $('jobShift').value = j.shift; fillVehicleChecks(j.vehicles || []); };
+window.deleteJob = id => { if (confirm('ยืนยันลบรายการงานนี้?')) { jobs = jobs.filter(j => j.id !== id); persist(); } };
+
+$('jobForm').addEventListener('submit', e => {
+  e.preventDefault();
+  let id = $('jobId').value;
+  let j = { id: id || 'job' + Date.now(), date: $('jobDate').value, task: $('jobTask').value.trim(), place: $('jobPlace').value.trim(), vehicles: [...document.querySelectorAll('#vehicleChecks input:checked')].map(x => x.value), code: $('jobCode').value.trim(), note: $('jobNote').value.trim(), shift: $('jobShift').value };
+  if (id) jobs = jobs.map(x => x.id === id ? j : x); else jobs.push(j);
+  selected = j.date; cursor = new Date(+j.date.slice(0, 4), +j.date.slice(5, 7) - 1, 1);
+  closeModal('jobModal'); persist();
+});
+
+window.openHoliday = () => { $('holidayForm').reset(); $('holidayId').value = ''; $('holidayTitle').textContent = 'เพิ่มวันหยุด'; $('holidayDate').value = selected; openModal('holidayModal'); };
+window.editHoliday = id => { let h = holidays.find(x => x.id === id); if (!h) return; openHoliday(); $('holidayTitle').textContent = 'แก้ไขวันหยุด'; $('holidayId').value = id; $('holidayDate').value = h.date; $('holidayName').value = h.name; $('holidayType').value = h.type; $('holidayNote').value = h.note || ''; };
+$('holidayForm').addEventListener('submit', e => {
+  e.preventDefault();
+  let id = $('holidayId').value;
+  let h = { id: id || 'h' + Date.now(), date: $('holidayDate').value, name: $('holidayName').value.trim(), type: $('holidayType').value, note: $('holidayNote').value.trim() };
+  if (id) holidays = holidays.map(x => x.id === id ? h : x); else holidays.push(h);
+  closeModal('holidayModal'); persist();
+});
+window.deleteHoliday = id => { if (confirm('ยืนยันลบวันหยุดนี้? (เสาร์–อาทิตย์ยังคงแสดงเป็นวันหยุดอัตโนมัติ)')) { holidays = holidays.filter(h => h.id !== id); persist(); } };
+
+window.openVehicle = () => { $('vehicleForm').reset(); $('vehicleId').value = ''; $('vehicleTitle').textContent = 'เพิ่มรถ / เครื่องจักร'; $('vehicleActive').value = 'true'; openModal('vehicleModal'); };
+window.editVehicle = id => { let v = vehicles.find(x => x.id === id); if (!v) return; openVehicle(); $('vehicleTitle').textContent = 'แก้ไขข้อมูลรถ'; $('vehicleId').value = id; $('vehicleName').value = v.name; $('vehicleType').value = v.type; $('vehicleActive').value = String(v.active); };
+$('vehicleForm').addEventListener('submit', e => {
+  e.preventDefault();
+  let id = $('vehicleId').value;
+  let v = { id: id || 'v' + Date.now(), name: $('vehicleName').value.trim(), type: $('vehicleType').value, active: $('vehicleActive').value === 'true' };
+  if (id) vehicles = vehicles.map(x => x.id === id ? v : x); else vehicles.push(v);
+  closeModal('vehicleModal'); persist();
+});
+window.deleteVehicle = id => { let v = vehicles.find(x => x.id === id); if (!v) return; if (confirm('ลบ ' + v.name + ' ออกจากทะเบียนรถ? งานเก่าที่บันทึกไว้จะยังคงแสดงชื่อรถ')) { vehicles = vehicles.filter(x => x.id !== id); persist(); } };
+
+window.exportData = () => {
+  let blob = new Blob([JSON.stringify({ jobs, vehicles, holidays }, null, 2)], { type: 'application/json' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'WORK_PLAN_360_data.json'; a.click(); URL.revokeObjectURL(a.href);
+};
+
+window.openSyncModal = () => {
+  const cfg = getSyncConfig();
+  $('syncRoom').value = cfg.room || 'workplan360-main';
+  $('syncDbUrl').value = cfg.databaseURL || '';
+  $('syncApiKey').value = cfg.apiKey || '';
+  $('syncProjectId').value = cfg.projectId || '';
+  openModal('syncModal');
+};
+
+$('syncForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  localStorage.setItem(SYNC_KEY, JSON.stringify({
+    room: $('syncRoom').value.trim() || 'workplan360-main',
+    databaseURL: $('syncDbUrl').value.trim(),
+    apiKey: $('syncApiKey').value.trim(),
+    projectId: $('syncProjectId').value.trim()
+  }));
+  closeModal('syncModal');
+  await connectRealtime();
+});
+
+window.disableRealtime = async () => {
+  localStorage.setItem(SYNC_KEY, JSON.stringify({ room: 'workplan360-main', databaseURL: '', apiKey: '', projectId: '' }));
+  closeModal('syncModal');
+  await connectRealtime();
+};
+
+renderAll();
+connectRealtime();
+</script>
+</body>
+</html>
